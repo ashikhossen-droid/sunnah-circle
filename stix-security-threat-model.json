@@ -1,0 +1,227 @@
+{
+  "type": "bundle",
+  "id": "bundle--9d71c63b-3121-4fa3-b684-1d88258525b6",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--7c541571-0814-4dc4-b772-97b77ce22765",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "Sunnah Circle Multi-Vendor Marketplace",
+      "description": "Authentic, halal, and Islamic lifestyle multi-vendor eCommerce ecosystem.",
+      "identity_class": "organization",
+      "sectors": [
+        "retail",
+        "technology"
+      ]
+    },
+    {
+      "type": "threat-actor",
+      "spec_version": "2.1",
+      "id": "threat-actor--b24e6a0d-327c-47ea-a2f0-754d026364fa",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "Opportunistic Web Adversary & Credential Stuffer",
+      "description": "Automated botnets and malicious actors targeting public eCommerce portals with credential stuffing, XSS injection, and resource exhaustion.",
+      "threat_actor_types": [
+        "cybercriminal"
+      ],
+      "sophistication": "intermediate",
+      "resource_level": "individual",
+      "primary_motivation": "financial-gain"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--474f2601-382a-4648-8df0-56d115fa7bf1",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "Exploit Public-Facing Application",
+      "description": "Adversaries attempt to exploit vulnerabilities in Internet-facing applications such as web servers and APIs.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1190",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8df01190-2601-4648-382a-56d115fa7bf2",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "Brute Force: Credential Stuffing",
+      "description": "Adversaries automate high-volume login attempts against authentication endpoints using stolen credential dumps.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1110.004",
+          "url": "https://attack.mitre.org/techniques/T1110/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--7bf12601-382a-4648-8df0-56d115fa7bf3",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "Command and Scripting Interpreter: JavaScript / Stored XSS",
+      "description": "Adversaries inject malicious script tags and event handlers into product reviews or profile bio fields to execute arbitrary code in victim browsers.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.007",
+          "url": "https://attack.mitre.org/techniques/T1059/007/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--64fa2601-382a-4648-8df0-56d115fa7bf4",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "Endpoint Denial of Service: OS Exhaustion Flood",
+      "description": "Adversaries flood web endpoints with large malformed payloads or repetitive unauthenticated requests to crash application workers.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1499.001",
+          "url": "https://attack.mitre.org/techniques/T1499/001/"
+        }
+      ]
+    },
+    {
+      "type": "course-of-action",
+      "spec_version": "2.1",
+      "id": "course-of-action--1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "In-Memory Sliding-Window Rate Limiting",
+      "description": "Enforce per-IP rate limits on sensitive endpoints: 20 req/min on login/register (T1110 mitigation) and 30 req/min on checkout orders (T1499 mitigation) with 429 Too Many Requests response."
+    },
+    {
+      "type": "course-of-action",
+      "spec_version": "2.1",
+      "id": "course-of-action--2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "Recursive HTML/XSS Input Neutralization",
+      "description": "Inspect and sanitize request bodies, queries, and params to strip <script>, <iframe>, event handlers (onerror, onload), and javascript: pseudo-protocols before database persistence."
+    },
+    {
+      "type": "course-of-action",
+      "spec_version": "2.1",
+      "id": "course-of-action--3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "OWASP Secure Headers & Anti-Fingerprinting Suite",
+      "description": "Transmit X-Frame-Options: SAMEORIGIN (clickjacking protection), X-Content-Type-Options: nosniff, X-XSS-Protection: 1; mode=block, and Content-Security-Policy while stripping X-Powered-By."
+    },
+    {
+      "type": "course-of-action",
+      "spec_version": "2.1",
+      "id": "course-of-action--4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f9a",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "Cryptographic 256-bit JWT & Password Hashing Policy",
+      "description": "Enforce high-entropy 256-bit secret keys for HS256 JWT tokens, bcrypt salt rounds of 10, minimum password length of 6 characters, and RFC 5322 email validation."
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5e6f7a8b-9c0d-1e2f-3a4b-5c6d7e8f9a0b",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "name": "Malicious Web Scraper & Scanner Probe",
+      "description": "Network traffic attempting rapid endpoint enumeration or credential stuffing against authentication endpoints.",
+      "pattern": "[network-traffic:dst_port = 5000 AND network-traffic:protocols[*] = 'tcp']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-16T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8f1a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "threat-actor--b24e6a0d-327c-47ea-a2f0-754d026364fa",
+      "target_ref": "identity--7c541571-0814-4dc4-b772-97b77ce22765"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--b24e6a0d-327c-47ea-a2f0-754d026364fa",
+      "target_ref": "attack-pattern--474f2601-382a-4648-8df0-56d115fa7bf1"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ab1c2d3e-4f5a-6b7c-8d9e-0f1a2b3c4d5e",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--b24e6a0d-327c-47ea-a2f0-754d026364fa",
+      "target_ref": "attack-pattern--8df01190-2601-4648-382a-56d115fa7bf2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bc1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--b24e6a0d-327c-47ea-a2f0-754d026364fa",
+      "target_ref": "attack-pattern--7bf12601-382a-4648-8df0-56d115fa7bf3"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cd1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "relationship_type": "mitigates",
+      "source_ref": "course-of-action--1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+      "target_ref": "attack-pattern--8df01190-2601-4648-382a-56d115fa7bf2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--de1f2a3b-4c5d-6e7f-8a9b-0c1d2e3f4a5b",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "relationship_type": "mitigates",
+      "source_ref": "course-of-action--2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e",
+      "target_ref": "attack-pattern--7bf12601-382a-4648-8df0-56d115fa7bf3"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ef1a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5d",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "relationship_type": "mitigates",
+      "source_ref": "course-of-action--3c4d5e6f-7a8b-9c0d-1e2f-3a4b5c6d7e8f",
+      "target_ref": "attack-pattern--474f2601-382a-4648-8df0-56d115fa7bf1"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fa1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5e",
+      "created": "2026-11-16T15:15:00.000Z",
+      "modified": "2026-11-16T15:15:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5e6f7a8b-9c0d-1e2f-3a4b-5c6d7e8f9a0b",
+      "target_ref": "attack-pattern--64fa2601-382a-4648-8df0-56d115fa7bf4"
+    }
+  ]
+}

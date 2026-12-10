@@ -1,0 +1,24 @@
+# Dependencies & builds
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.cloudflare/
+**/.cloudflare/
+.wrangler/
+
+# Secrets & local databases (regenerate local DB via backend-api/src/seed.js)
+.env
+.env.local
+.dev.vars
+**/.env
+**/.dev.vars
+secrets*.json
+backend-api/data/*.db
+backend-api/data/*.sqlite
+
+# Logs & OS artifacts
+*.log
+/tmp/
+.DS_Store
+Thumbs.db
