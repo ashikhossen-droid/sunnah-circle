@@ -2,11 +2,11 @@
 
 Authentic Halal, Islamic lifestyle, and Sunnah-compatible smart technology multi-vendor e-commerce ecosystem deployed on **Cloudflare Workers + D1 Database** with full local Node/Express/SQLite development support.
 
-## Live Cloudflare Deployment
-- **Customer Storefront:** https://sunnah-circle.first-takbir-app.workers.dev
-- **Vendor Seller Center:** https://sunnah-circle-vendor.first-takbir-app.workers.dev
-- **Super Admin Control Tower:** https://sunnah-circle-admin.first-takbir-app.workers.dev
-- **Edge API (Workers + D1):** https://sunnah-circle-api.first-takbir-app.workers.dev/api/health
+## Live Cloudflare Pages Deployment (Independent Project Domains)
+- **Customer Storefront:** https://sunnah-circle.pages.dev
+- **Vendor Seller Center:** https://sunnah-circle-vendor.pages.dev
+- **Super Admin Control Tower:** https://sunnah-circle-admin.pages.dev
+- **Edge API (Pages Functions + D1):** https://sunnah-circle.pages.dev/api/health
 - **Cloudflare D1 Database:** `sunnah-circle-db` (210 products across 7 verified vendors, 2022–2026 history)
 
 ## Repository Structure

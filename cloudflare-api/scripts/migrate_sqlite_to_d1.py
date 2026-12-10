@@ -9,7 +9,7 @@ import tempfile
 
 DB_UUID = "663fe97b-1179-457d-a49d-8c35533e99b1"
 LOCAL_DB = "/home/don01/Business Site/backend-api/data/ecommerce.db"
-API_UPLOAD_PREFIX = "https://sunnah-circle-api.first-takbir-app.workers.dev/uploads/"
+API_UPLOAD_PREFIX = "https://sunnah-circle.pages.dev/uploads/"
 
 SCHEMA_STATEMENTS = [
     """CREATE TABLE IF NOT EXISTS users (
